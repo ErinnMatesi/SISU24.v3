@@ -1,7 +1,7 @@
 -- Create the new database
-DROP DATABASE IF EXISTS raceeventapp_v2;
-CREATE DATABASE raceeventapp_v2;
-USE raceeventapp_v2;
+DROP DATABASE IF EXISTS sisu2026db;
+CREATE DATABASE sisu2026db;
+USE sisu2026db;
 
 -- Create the teams table
 CREATE TABLE teams (
