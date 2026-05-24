@@ -8,6 +8,7 @@ export default function BonusPoints() {
     const [bonusObjectiveID, setBonusObjectiveID] = useState("");
     const [bonusObjectives, setBonusObjectives] = useState([]);
     const [message, setMessage] = useState("");
+    const [lookupResetSignal, setLookupResetSignal] = useState(0);
 
     useEffect(() => {
         fetchBonusObjectives();
@@ -44,6 +45,7 @@ export default function BonusPoints() {
             setMessage(response.data.message);
             setRacer(null);
             setBonusObjectiveID("");
+            setLookupResetSignal((signal) => signal + 1);
 
         } catch (error) {
             console.error(error);
@@ -60,7 +62,10 @@ export default function BonusPoints() {
             <h2 className="bonus-header">Side Quests</h2>
 
             {/* Bib Number Lookup */}
-            <BibNumberLookup onRacerFound={handleRacerFound} />
+            <BibNumberLookup
+                onRacerFound={handleRacerFound}
+                resetSignal={lookupResetSignal}
+            />
 
             {/* Bonus Objective Selection */}
             {racer && (

@@ -11,6 +11,7 @@ export default function CheckInOut() {
     const [secondTen, setSecondTen] = useState(false);
     const [message, setMessage] = useState("");
     const [isCheckingIn, setIsCheckingIn] = useState(false);
+    const [lookupResetSignal, setLookupResetSignal] = useState(0);
 
     useEffect(() => {
         fetchTrails();
@@ -51,6 +52,7 @@ export default function CheckInOut() {
             setMessage(`✅ ${racer.first_name} checked out successfully!`);
             setRacer(null);
             setTrailID("");
+            setLookupResetSignal((signal) => signal + 1);
         } catch (error) {
             console.error(error);
             setMessage("❌ Failed to check out racer.");
@@ -81,6 +83,7 @@ export default function CheckInOut() {
             setTrailID("");
             setFirstTen(false);
             setSecondTen(false);
+            setLookupResetSignal((signal) => signal + 1);
         } catch (error) {
             console.error(error);
             setMessage("❌ Failed to check in racer.");
@@ -90,7 +93,10 @@ export default function CheckInOut() {
     return (
         <div className="checkinout-container">
             <h2 className="checkinout-header">Check In / Out</h2>
-            <BibNumberLookup onRacerFound={handleRacerFound} />
+            <BibNumberLookup
+                onRacerFound={handleRacerFound}
+                resetSignal={lookupResetSignal}
+            />
 
             {/* Check Out Form */}
             {!isCheckingIn && racer && (

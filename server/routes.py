@@ -511,8 +511,10 @@ def get_active_runners():
                 "bib_number": racer.bib_number,
                 "first_name": racer.first_name,
                 "last_name": racer.last_name,
+                "is_100_miler": racer.division == "100 milers",
                 "trail_id": trail.id,
                 "trail_name": trail.name,
+                "trail_time_limit_minutes": trail.time_limit_minutes,
                 "start_time": to_iso_z(entry.start_time),
             }
             for entry, racer, trail in results
@@ -531,6 +533,7 @@ def get_leaderboard_by_category(category):
             racers = Racer.query.filter_by(gender="Male", division="24hr individual").order_by(Racer.total_points.desc()).all()
             return jsonify([{
                 "id": r.id,
+                "bib_number": r.bib_number,
                 "first_name": r.first_name,
                 "last_name": r.last_name,
                 "total_points": r.total_points,
@@ -542,6 +545,7 @@ def get_leaderboard_by_category(category):
             racers = Racer.query.filter_by(gender="Female", division="24hr individual").order_by(Racer.total_points.desc()).all()
             return jsonify([{
                 "id": r.id,
+                "bib_number": r.bib_number,
                 "first_name": r.first_name,
                 "last_name": r.last_name,
                 "total_points": r.total_points,
@@ -561,6 +565,7 @@ def get_leaderboard_by_category(category):
             racers = Racer.query.filter_by(division="100 milers").order_by(Racer.total_miles.desc()).all()
             return jsonify([{
                 "id": r.id,
+                "bib_number": r.bib_number,
                 "first_name": r.first_name,
                 "last_name": r.last_name,
                 "total_points": r.total_points,
@@ -595,8 +600,10 @@ def get_trail_leaderboard_data():
             active_runners = [
                 {
                     "racer_id": racer.id,
+                    "bib_number": racer.bib_number,
                     "first_name": racer.first_name,
                     "last_name": racer.last_name,
+                    "is_100_miler": racer.division == "100 milers",
                     "start_time": to_iso_z(entry.start_time)
                 }
                 for entry, racer in active_entries
@@ -604,6 +611,10 @@ def get_trail_leaderboard_data():
 
             results.append({
                 "trail_id": trail.id,
+                "trail_name": trail.name,
+                "distance": trail.distance,
+                "elevation_gain": trail.elevation_gain,
+                "time_limit_minutes": trail.time_limit_minutes,
                 "first_ten_points": trail.first_ten_points,
                 "second_ten_points": trail.second_ten_points,
                 "ping_pong_balls_remaining": trail.ping_pong_balls_remaining,

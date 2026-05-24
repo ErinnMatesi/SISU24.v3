@@ -1,11 +1,21 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import axios from "axios";
 import './BibNumberLookup.css';
 
-export default function BibNumberLookup({ onRacerFound }) {
+export default function BibNumberLookup({ onRacerFound, resetSignal }) {
     const [bibNumber, setBibNumber] = useState("");
-    const [racer, setRacer] = useState(null);
     const [message, setMessage] = useState("");
+    const inputRef = useRef(null);
+    const previousResetSignal = useRef(resetSignal);
+
+    useEffect(() => {
+        if (resetSignal === previousResetSignal.current) return;
+
+        previousResetSignal.current = resetSignal;
+        setBibNumber("");
+        setMessage("");
+        inputRef.current?.focus();
+    }, [resetSignal]);
 
     const handleKeyPress = async (e) => {
         if (e.key !== "Enter" || !bibNumber.trim()) return;
@@ -13,8 +23,6 @@ export default function BibNumberLookup({ onRacerFound }) {
         try {
             // Step 1: Fetch racer
             const { data: racerData } = await axios.get(`/racers/bib/${bibNumber}`);
-
-            setRacer(racerData);
 
             // Step 2: Attempt to fetch active trail
             let activeTrail = null;
@@ -47,7 +55,6 @@ export default function BibNumberLookup({ onRacerFound }) {
 
         } catch (err) {
             console.error("Racer fetch failed:", err);
-            setRacer(null);
             setMessage("❌ Racer not found or error retrieving data.");
         }
     };
@@ -55,6 +62,7 @@ export default function BibNumberLookup({ onRacerFound }) {
     return (
         <div className="bibnumber-container">
             <input
+                ref={inputRef}
                 placeholder="Type Bib Number Here"
                 value={bibNumber}
                 onChange={(e) => setBibNumber(e.target.value)}
