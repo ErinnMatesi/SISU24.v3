@@ -113,14 +113,14 @@ const Leaderboard = () => {
 
   return (
     <div>
+      <div className="trail-section">
+        {trailData.map((trail) => renderTrailBox(trail))}
+      </div>
+      
       <div className="category-section">
         <div className="category-boxes">
           {categories.map(({ key, label }) => renderCategoryBox(key, label))}
         </div>
-      </div>
-
-      <div className="trail-section">
-        {trailData.map((trail) => renderTrailBox(trail))}
       </div>
     </div>
   );
